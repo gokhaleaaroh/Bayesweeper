@@ -1,0 +1,12 @@
+Apologies for rambling. I have had a Minesweeper variant on my mind for a few years now. Setting aside computational feasibility, let me know what y'all think about it. It basically stems from 50-50s and other forced guessing situations. I know there are no-guess variants, but I think my variant is a bit different (correct me on this if I'm wrong). Here's how it goes:
+Let S be the set of all fully revealed configurations (no hidden cells) that are consistent with the current displayed configuration (hidden cells and revealed numbers). Assume as a prior that each configuration in S is equally likely (so probability 1/|S| for each). 
+This induces a non-uniform prior on the individual hidden cells on the board: given a hidden cell x,
+p(x is a mine) = |{x is a mine in T : T is a member of S}| / |S|
+For example, if a cell x is guaranteed to be a mine in all configurations in S, it has a probability 1 of being a mine, whereas if x is part of a 50-50 pair, it has probability 1/2 of being a mine.
+Let A = argmin_x { p(x is a mine) : x is a hidden cell on the displayed board }
+
+In other words, A is the set of all hidden cells with the minimum probability of being mines. There are certain configurations in minesweeper where a cell might have a 2/3 chance of being a mine instead of 1 or 1/2, which is why I think A would be an interesting set. 
+If the player chooses to reveal a cell in A, the board immediately collapses to a configuration where that cell is *not* a mine. Once the board collapses to a safe configuration, we actually reset the prior on the  If a player chooses to reveal a cell outside A, the board immediately collapses to a configuration where that cell *is* a mine, making the player lose immediately.
+
+So basically the idea is that you can even win in uncertain situations provided that you pick the most probabilistically optimal cell, and you're punished for picking probabilistically suboptimal cells. 
+The main concerns I have are computational feasibility and whether this would add any meaningful complexity to the game without making it completely unplayable for humans. Feel free to post any feedback and whether you think this game design is even coherent. 
